@@ -1,0 +1,1122 @@
+/* --- 1. VARIABILI E RESET GLOBALI --- */
+
+:root {
+    --color-bg-dark: #101010; /* Nero quasi assoluto */
+    --color-text-light: #F0F0F0; /* Bianco sporco */
+    --color-accent: #E53935; /* Rosso scuro, poco vivace */
+    --color-secondary: #555; /* Grigio scuro per dettagli */
+    --font-primary: 'Roboto Mono', monospace;
+    --font-secondary: 'Oswald', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    scroll-behavior: smooth; /* Smooth Scroll Globale */
+}
+
+a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* --- 2. HEADER E NAVIGAZIONE --- */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--color-secondary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(16, 16, 16, 0.95);
+}
+
+.logo {
+    font-family: var(--font-secondary);
+    font-size: 2em;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+nav a {
+    margin-left: 30px;
+    font-size: 0.9em;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-icon {
+    font-size: 1.2em;
+}
+
+/* --- 3. SEZIONE HERO (MOTTO E GLITCH) --- */
+
+.hero-section {
+    /* Spazio diminuito */
+    min-height: 70vh; /* Ridotto per stringere */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 40px; /* Ridotto l'alto padding */
+}
+
+.hero-motto {
+    font-family: var(--font-secondary);
+    font-size: clamp(2.5em, 8vw, 6em);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    /* Margine rimosso per avvicinare all'header */
+    margin: 0; 
+}
+
+.hero-motto span {
+    display: block;
+    position: relative;
+}
+
+/* Base Glitch Style per il testo del motto */
+.glitch-text.glitch-active {
+    animation: glitch 1s; 
+    position: relative;
+}
+
+/* Effetto Glitch (layer Before) */
+.glitch-text.glitch-active::before {
+    content: attr(data-text); 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-shadow: -2px 0 var(--color-accent); 
+    clip: rect(20px, 9999px, 80px, 0); 
+    animation: glitch-before 1s linear alternate-reverse;
+}
+
+/* Effetto Glitch (layer After) */
+.glitch-text.glitch-active::after {
+    content: attr(data-text); 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-shadow: 2px 0 #00ffff; 
+    clip: rect(40px, 9999px, 60px, 0);
+    animation: glitch-after 1s linear alternate-reverse;
+}
+
+/* KEYFRAMES PER L'ANIMAZIONE COMPLETA (BASE, ROSSO, CIANO) */
+@keyframes glitch {
+    0% { transform: translate(0); }
+    25% { transform: translate(-5px, 5px); }
+    50% { transform: translate(5px, -5px); }
+    75% { transform: translate(-5px, -5px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes glitch-before {
+    0% { clip: rect(20px, 9999px, 80px, 0); }
+    50% { clip: rect(50px, 9999px, 100px, 0); }
+    100% { clip: rect(20px, 9999px, 80px, 0); }
+}
+
+@keyframes glitch-after {
+    0% { clip: rect(40px, 9999px, 60px, 0); }
+    50% { clip: rect(0px, 9999px, 40px, 0); }
+    100% { clip: rect(40px, 9999px, 60px, 0); }
+}
+
+/* --- 4. SEZIONE SHOP & PRODOTTI --- */
+
+.shop-section {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.shop-section h2 {
+    font-family: var(--font-secondary);
+    font-size: 3em;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.product-card-link {
+    display: block;
+    color: inherit;
+    text-align: center;
+    flex-basis: 300px;
+}
+
+.product-card {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border: 1px solid var(--color-secondary);
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(229, 57, 53, 0.2);
+}
+
+.product-image-placeholder {
+    height: 350px;
+    background-color: #222;
+    margin-bottom: 15px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--color-secondary);
+    transition: transform 0.4s ease-out;
+}
+
+.product-image-placeholder::before {
+    content: attr(data-text);
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+.product-card:hover .product-image-placeholder {
+    transform: scale(1.05);
+}
+
+.product-card h3 {
+    font-family: var(--font-secondary);
+    margin: 10px 0;
+    font-size: 1.5em;
+    letter-spacing: 1px;
+}
+
+.price {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--color-accent);
+    margin: 15px 0;
+}
+
+.buy-btn {
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.buy-btn:hover:not(:disabled) {
+    background-color: #FF5252;
+    transform: scale(1.05);
+}
+
+.buy-btn:disabled {
+    background-color: var(--color-secondary);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.view-btn {
+    background-color: transparent;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    margin-top: 15px;
+}
+
+.view-btn:hover {
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+    transform: scale(1.02);
+}
+
+/* --- 5. SEZIONE FEEDBACK --- */
+
+.feedback-section {
+    padding: 80px 40px;
+    text-align: center;
+    background-color: #0b0b0b;
+    border-top: 1px solid var(--color-secondary);
+}
+
+.feedback-section h2 {
+    font-family: var(--font-secondary);
+    font-size: 3em;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.review-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.review-card {
+    width: 300px;
+    padding: 25px;
+    background-color: #1a1a1a;
+    border-left: 3px solid var(--color-accent);
+    text-align: left;
+    height: auto;
+}
+
+.review-card p {
+    font-size: 0.95em;
+    font-style: italic;
+    margin-bottom: 15px;
+    color: var(--color-text-light);
+}
+
+.review-author {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.review-author .fas.fa-star,
+.review-author .fas.fa-star-half-alt {
+    color: gold; 
+    margin-right: 2px;
+}
+
+.all-reviews-btn {
+    padding: 15px 30px;
+    font-size: 1.1em;
+    display: inline-block;
+}
+
+/* --- 6. SEZIONE MANIFESTO --- */
+
+.manifesto-section {
+    padding: 80px 40px;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.manifesto-section h2 {
+    font-family: var(--font-secondary);
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.manifesto-text p {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: var(--color-text-light);
+}
+
+.manifesto-text strong {
+    color: var(--color-accent);
+}
+
+/* Animazione Scroll-In (Gestita da JS) */
+.animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- 7. FOOTER E SOCIAL --- */
+
+footer {
+    border-top: 1px solid var(--color-secondary);
+    padding: 40px;
+    text-align: center;
+    background-color: #151515;
+}
+
+.footer-links a {
+    margin: 0 15px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.social-icons {
+    margin: 20px 0;
+}
+
+.social-icons a {
+    font-size: 1.8em;
+    margin: 0 15px;
+}
+
+.copyright {
+    font-size: 0.8em;
+    color: var(--color-secondary);
+    margin-top: 10px;
+}
+
+/* --- 8. OVERLAY CARRELLO --- */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: none;
+    justify-content: flex-end;
+}
+
+.cart-sidebar {
+    width: 400px;
+    max-width: 90%;
+    height: 100%;
+    background-color: var(--color-bg-dark);
+    padding: 30px;
+    border-left: 2px solid var(--color-accent);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.overlay.is-open .cart-sidebar {
+    transform: translateX(0);
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-header h3 {
+    font-family: var(--font-secondary);
+    font-size: 1.8em;
+    letter-spacing: 1px;
+}
+
+#close-cart-btn {
+    background: none;
+    border: none;
+    color: var(--color-text-light);
+    font-size: 2em;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+#close-cart-btn:hover {
+    color: var(--color-accent);
+}
+
+.cart-items {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--color-secondary);
+}
+
+.item-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+}
+
+.item-info p {
+    font-size: 0.9em;
+    color: var(--color-secondary);
+}
+
+.item-details {
+    text-align: right;
+}
+
+.item-details .remove-btn {
+    background: none;
+    color: var(--color-accent);
+    border: none;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin-top: 5px;
+    transition: opacity 0.2s;
+}
+
+.item-details .remove-btn:hover {
+    opacity: 0.7;
+}
+
+.cart-summary {
+    border-top: 2px solid var(--color-accent);
+    padding-top: 20px;
+    text-align: right;
+}
+
+.cart-summary p {
+    font-size: 1.4em;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cart-summary .buy-btn {
+    width: 100%;
+    padding: 15px 0;
+    font-size: 1.1em;
+}
+
+.empty-cart-message {
+    text-align: center;
+    color: var(--color-secondary);
+    margin-top: 40px;
+}
+
+/* --- 9. BANNER COOKIE --- */
+
+#cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #0d0d0d;
+    color: var(--color-text-light);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1001;
+    border-top: 1px solid var(--color-accent);
+}
+
+#cookie-banner p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+#cookie-banner a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
+
+#accept-cookies {
+    background-color: var(--color-accent);
+    color: var(--color-text-light);
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color var(--transition-speed);
+}
+
+#accept-cookies:hover {
+    background-color: #FF5252;
+}
+
+.cookie-hidden {
+    display: none !important;
+}
+
+/* --- 10. STILI PAGINE LEGALI (.content-wrapper) --- */
+
+.content-wrapper {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 20px 40px;
+    min-height: 70vh;
+}
+.content-wrapper h1 {
+    font-family: var(--font-secondary);
+    font-size: 3em;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 10px;
+}
+.content-wrapper h2 {
+    font-family: var(--font-secondary);
+    font-size: 2em;
+    margin-top: 40px;
+    margin-bottom: 15px;
+    color: var(--color-accent);
+}
+.content-wrapper p, .content-wrapper ul {
+    margin-bottom: 15px;
+}
+.content-wrapper ul {
+    padding-left: 20px;
+}
+
+/* --- 11. STILI PAGINA DETTAGLIO PRODOTTO & QUANTITÀ --- */
+
+.product-detail-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+    gap: 60px;
+}
+
+.product-detail-image {
+    flex: 1;
+    min-width: 50%;
+    height: 550px;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-secondary);
+    font-size: 2em;
+    border: 1px solid var(--color-secondary);
+}
+
+.product-detail-info {
+    flex: 1;
+    min-width: 40%;
+}
+
+.product-detail-info h1 {
+    font-family: var(--font-secondary);
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.product-detail-info .price {
+    font-size: 2em;
+    margin-bottom: 25px;
+}
+
+.product-detail-info p {
+    margin-bottom: 20px;
+}
+
+/* Selettori */
+.options-group {
+    margin: 30px 0;
+}
+
+.options-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--color-accent);
+    font-size: 1.1em;
+}
+
+.option-btn {
+    background-color: #222;
+    color: var(--color-text-light);
+    border: 1px solid var(--color-secondary);
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.option-btn:hover {
+    border-color: var(--color-accent);
+}
+
+.option-btn.selected {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg-dark);
+    font-weight: 700;
+}
+
+.quantity-input {
+    width: 80px;
+    padding: 10px;
+    border: 1px solid var(--color-secondary);
+    background-color: #222;
+    color: var(--color-text-light);
+    text-align: center;
+    font-family: var(--font-primary);
+    font-size: 1em;
+}
+
+/* Pulsante Aggiungi al carrello nella pagina dettaglio */
+#add-to-cart-detail {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+}
+
+
+/* --- 12. NUOVI STILI CHECKOUT (.checkout-wrapper) --- */
+
+.checkout-header {
+    background-color: var(--color-bg-dark);
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--color-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkout-step {
+    font-size: 0.85em;
+    color: var(--color-secondary);
+}
+
+.checkout-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 40px;
+    gap: 40px;
+}
+
+.checkout-main {
+    flex: 2; 
+}
+
+.checkout-sidebar {
+    flex: 1; 
+    background-color: #1a1a1a;
+    padding: 25px;
+    border-left: 3px solid var(--color-accent);
+    align-self: flex-start;
+}
+
+.checkout-main h1 {
+    font-family: var(--font-secondary);
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: var(--color-accent);
+}
+
+.checkout-section {
+    margin-bottom: 40px;
+    border: 1px solid #222;
+    padding: 25px;
+}
+
+.checkout-section h2 {
+    font-family: var(--font-secondary);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+/* Modulo e Input */
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background-color: #0b0b0b;
+    border: 1px solid var(--color-secondary);
+    color: var(--color-text-light);
+    font-family: var(--font-primary);
+    font-size: 1em;
+}
+.form-group-flex {
+    display: flex;
+    gap: 20px;
+}
+.form-group-flex .form-group {
+    flex: 1;
+}
+
+/* Opzioni di Pagamento */
+.payment-option {
+    display: block;
+    background-color: #222;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #222;
+    transition: border-color 0.2s;
+}
+.payment-option:hover {
+    border-color: var(--color-accent);
+}
+.payment-option input[type="radio"]:checked + i {
+    color: var(--color-accent);
+}
+.payment-option input[type="radio"] {
+    margin-right: 15px;
+}
+.payment-form-details {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px dashed var(--color-secondary);
+    background-color: #151515;
+}
+.final-btn {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+}
+.hidden-step {
+    display: none;
+}
+
+/* Riepilogo Sidebar */
+#checkout-items-container {
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+.checkout-item-summary {
+    font-size: 0.9em;
+    padding: 8px 0;
+    color: var(--color-secondary);
+    display: flex;
+    justify-content: space-between;
+}
+.checkout-item-summary span {
+    color: var(--color-text-light);
+}
+.checkout-summary-details p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+.checkout-sidebar .total {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-secondary);
+    font-size: 1.5em;
+    color: var(--color-accent);
+    border-top: 1px solid var(--color-accent);
+    padding-top: 10px;
+    margin-top: 15px;
+}
+
+.checkout-footer {
+    border-top: 1px solid var(--color-secondary);
+    padding: 20px;
+    text-align: center;
+    background-color: #151515;
+}
+
+
+/* --- 13. RESPONSIVE DESIGN --- */
+
+@media (max-width: 900px) {
+    .product-detail-wrapper {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+    .product-detail-image {
+        min-width: 100%;
+        height: 400px;
+    }
+    
+    .checkout-wrapper {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+    .checkout-sidebar {
+        order: -1; 
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        margin-top: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        display: inline-block;
+        font-size: 0.8em;
+    }
+    
+    .hidden-mobile {
+        display: none !important;
+    }
+    
+    .hero-motto {
+        font-size: clamp(2em, 10vw, 4em);
+    }
+    
+    .shop-section, .feedback-section {
+        padding: 50px 20px;
+    }
+
+    .product-card {
+        width: 100%; 
+        max-width: 350px;
+    }
+
+    .footer-links a {
+        display: block;
+        margin: 5px 0;
+    }
+    
+    #cookie-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    #accept-cookies {
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    .cart-sidebar {
+        width: 100%;
+    }
+} /* <-- Chiusura corretta @media (max-width: 768px) */
+
+/* Feedback per prodotto interamente esaurito nel catalogo (index.html) */
+.product-card.sold-out-all {
+    opacity: 0.5;
+    pointer-events: none;
+    position: relative;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+}
+
+/* Stile per il link "ESAURITO" */
+.product-card.sold-out-all .buy-link {
+    background-color: #dc3545;
+    color: #fff;
+    cursor: default;
+    border: 1px solid #dc3545;
+}
+/* Stili per le Recensioni (Ri-aggiunti correttamente) */
+.feedback-section {
+    padding: 60px 20px;
+    background-color: var(--dark-accent-bg, #111);
+    text-align: center;
+}
+
+.feedback-section h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-card {
+    background-color: var(--card-bg-color, #222);
+    padding: 25px;
+    border: 1px solid var(--border-color, #444);
+    text-align: left;
+}
+
+.review-card p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--main-text-color, #eee);
+}
+
+.review-author {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    color: var(--secondary-text-color, #aaa);
+}
+
+.review-author .fas.fa-star,
+.review-author .fas.fa-star-half-alt {
+    color: gold; 
+    margin-right: 2px;
+}
+
+/* Stili aggiunti per le recensioni che erano tagliati */
+.review-card p {
+    font-size: 0.95em;
+    font-style: italic;
+    margin-bottom: 15px;
+    color: var(--color-text-light);
+}
+.review-author {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+.review-author .fas.fa-star,
+.review-author .fas.fa-star-half-alt {
+    color: var(--color-accent); /* Ripristino colore accento */
+    margin-right: 2px;
+}
+
+/* --- STILI AGGIUNTI/MODIFICATI RECENTEMENTE --- */
+
+/* Immagine per Baggu Pants nella griglia e nella pagina di dettaglio */
+
+
+/* Potrebbe essere utile anche per altri prodotti senza immagine specifica */
+.product-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5em;
+    color: var(--main-text-color);
+    background-color: var(--dark-bg-color); /* o un colore neutro */
+    border: 1px solid var(--border-color);
+    min-height: 350px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effetto hover zoom per le immagini dei prodotti */
+.hover-zoom::before {
+    content: attr(data-text); /* Mostra il testo dal data-text */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1; /* Assicura che il testo sia sopra l'effetto di zoom */
+}
+
+.hover-zoom:hover::before {
+    opacity: 1;
+}
+.hover-zoom {
+    transition: transform 0.3s ease; /* Transizione per l'effetto zoom */
+}
+
+.hover-zoom:hover {
+    transform: scale(1.03); /* Leggero zoom all'hover */
+}
+
+
+/* ... il resto del tuo style.css ... */
+
+
+/* --- STILE PER LE PREVIEW NELL'INDEX.HTML --- */
+.baggu-pants-preview {
+    /* Imposta l'immagine predefinita (es. WASHED BLACK) */
+    background-image: url('pants1.jpg'); 
+    background-size: cover;
+    background-position: center 30%; /* Posizionamento centrato verticale, leggermente alto */
+    min-height: 350px; /* Assicurati che abbia un'altezza definita */
+    width: 100%;
+}
+
+/* Rendi l'area dell'immagine (product-image-container) coerente */
+.product-image-container {
+    width: 100%;
+    /* Se necessario, aggiungi un padding o margini qui per la spaziatura */
+}
+
+
+/* --- STILI GENERICI PER LE CARD PRODOTTO (Verifica) --- */
+.product-image-placeholder {
+    width: 100%;
+    /* Imposta un'altezza fissa o minima per visualizzare lo sfondo */
+    min-height: 350px; 
+    position: relative;
+    /* Altri stili come border, overflow: hidden, ecc. */
+}
+
+/* --- STILE SPECIFICO PER LA CARD BAGGY PANTS (Aggiunta) --- */
+.baggu-pants-img {
+    /* 1. Riferimento al file immagine predefinito */
+    background-image: url('pants2.jpg'); 
+    
+    /* 2. Assicura che l'immagine copra l'area senza distorsioni */
+    background-size: cover;
+    
+    /* 3. Posizionamento per mettere in risalto il prodotto (es. centrato in alto) */
+    background-position: center top; 
+    
+    background-repeat: no-repeat;
+}
+
+/* --- STILE SPECIFICO PER LA CARD FELPA (Aggiungi/Modifica nel tuo style.css) --- */
+.hoodie-preview { 
+    /* 1. Usa la nuova immagine predefinita come anteprima nel catalogo */
+    background-image: url('hoodie1.jpg'); 
+    
+    /* 2. Assicura che l'immagine sia posizionata correttamente */
+    background-size: cover;
+    background-position: center top; 
+    background-repeat: no-repeat;
+    
+    /* 3. Assicurati che abbia l'altezza corretta */
+    min-height: 350px; 
+}
+/* Se la pagina di dettaglio aveva uno stile statico per .product-detail-image, rimuovilo.
+   Ora il JS gestisce completamente lo sfondo del div #product-main-image. */
+
+
+/* --- AGGIUNGI O MODIFICA IL VECCHIO STILE FELPA CON QUESTO: --- */
+.hoodie-preview { 
+    background-image: url('hoodie2.jpg'); 
+    background-size: cover;
+    background-position: center top; 
+    min-height: 350px;
+}

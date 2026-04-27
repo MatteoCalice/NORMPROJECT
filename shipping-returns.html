@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Spedizioni & Resi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <nav>
+            <a href="index.html#shop" class="nav-link">SHOP</a>
+            <a href="index.html#manifesto" class="nav-link">MANIFESTO</a>
+            <a href="shipping-returns.html" class="nav-link hidden-mobile">SPEDIZIONI</a>
+            <a href="#" class="nav-icon" id="open-cart-btn"><i class="fas fa-shopping-bag"></i> (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <h1>SPEDIZIONI & RESI</h1>
+
+        <h2>1. SPEDIZIONI</h2>
+        <h3>Tempi di Elaborazione</h3>
+        <p>Gli ordini vengono elaborati entro **24-48 ore lavorative** dalla ricezione del pagamento.</p>
+
+        <h3>Tempi di Consegna (Italia)</h3>
+        <p>La spedizione standard richiede **2-4 giorni lavorativi** dopo l'elaborazione. Riceverai un codice di tracciamento via email non appena il pacco viene spedito.</p>
+
+        <h3>Costi di Spedizione</h3>
+        <ul>
+            <li>Italia (Standard): **€ 7.00**</li>
+            <li>Spedizione **GRATUITA** per ordini superiori a **€ 150.00**.</li>
+        </ul>
+
+        <h2>2. POLITICA DI RESO</h2>
+        <h3>Diritto di Recesso</h3>
+        <p>Accettiamo resi entro **14 giorni** dalla ricezione dell'ordine. Gli articoli devono essere non indossati, non lavati e restituiti nella confezione originale con tutte le etichette attaccate.</p>
+
+        <h3>Procedura di Reso</h3>
+        <p>Per avviare un reso, invia una mail al nostro supporto indicando il numero d'ordine e gli articoli che desideri restituire. Ti forniremo le istruzioni dettagliate per la spedizione di ritorno.</p>
+
+        <h3>Costi di Reso</h3>
+        <p>Le spese di spedizione per il reso sono a carico del cliente, a meno che l'articolo non sia difettoso o sia stato spedito un prodotto errato.</p>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="index.html#feedback">Feedback</a>
+            <a href="shipping-returns.html">Spedizioni & Resi</a>
+            <a href="terms.html">Termini & Condizioni</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.tiktok.com/@norm_official" target="_blank" aria-label="TikTok NØRM"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/@norm_official" target="_blank" aria-label="Instagram NØRM"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. All Rights Reserved.</p>
+    </footer>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h3>IL TUO CARRELLO</h3><button id="close-cart-btn">&times;</button></div>
+            <div id="cart-items-container" class="cart-items"></div>
+            <div class="cart-summary"><p>TOTALE: <span id="cart-total">€ 0.00</span></p><button id="checkout-btn" class="buy-btn" disabled>PROCEDI AL CHECKOUT</button></div>
+        </div>
+    </div>
+    <div id="cookie-banner" class="cookie-hidden">
+        <p>Utilizziamo cookie essenziali per il funzionamento del negozio. <a href="privacy.html">Scopri di più</a>.</p>
+        <button id="accept-cookies">ACCETTA</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

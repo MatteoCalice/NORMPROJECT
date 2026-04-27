@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - F*CK THE LABELS. OWN YOUR FREEDOM.</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <nav>
+            <a href="#shop" class="nav-link">SHOP</a>
+            <a href="#manifesto" class="nav-link">MANIFESTO</a>
+            <a href="shipping-returns.html" class="nav-link hidden-mobile">SPEDIZIONI</a>
+            <a href="#" class="nav-icon" id="open-cart-btn"><i class="fas fa-shopping-bag"></i> (<span id="cart-count" data-text="0">0</span>)</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero-section">
+        <h1 class="hero-motto" id="hero-motto-animation">
+            <span class="glitch-text" data-text="F*CK THE LABELS.">F*CK THE LABELS.</span>
+            <span class="glitch-text" data-text="OWN YOUR FREEDOM.">OWN YOUR FREEDOM.</span>
+            <span class="glitch-text" data-text="WEAR NØRM.">WEAR NØRM.</span>
+        </h1>
+    </section>
+
+    <section id="shop" class="shop-section">
+        <h2>THE DROP</h2>
+        <div class="product-grid">
+            
+            <a href="baggu-pants.html" class="product-card-link"> 
+                <div class="product-card" data-id="baggu-pants" data-name="BAGGU PANTS" data-price="69.99">
+                    <div class="product-image-placeholder baggu-pants-img hover-zoom" data-text="BAGGY PANTS">
+                    </div>
+                    <h3>BAGGY PANTS</h3>
+                    <p>Heavyweight Cotton. Oversized Fit. Logo Patch.</p>
+                    <span class="price">€ 69.99</span>
+                    <button class="view-btn">VEDI DETTAGLI</button>
+                </div>
+            </a>
+
+            <a href="freedom-hoodie.html" class="product-card-link">
+                <div class="product-card" data-id="oversized-hoodie" data-name="OVERSIZED HOODIE" data-price="85.00">
+                    <div class="product-image-placeholder hoodie-preview hover-zoom" data-text="OVERSIZED HOODIE">
+                    </div>
+                    <h3>OVERSIZED HOODIE</h3>
+                    <p>Heavyweight Cotton. Logo Patch. Max Comfort.</p>
+                    <span class="price">€ 85.00</span>
+                    <button class="view-btn">VEDI DETTAGLI</button>
+                </div>
+            </a>
+            
+            </div>
+    </section>
+    
+    <section id="manifesto" class="manifesto-section">
+        <h2 class="animate-in">OUR CODE IS SIMPLE</h2>
+        <div class="manifesto-text">
+            <p>Siamo la reazione. NØRM nasce dalle strade, per chi non si adatta e non si lascia definire. Il tuo stile è la tua ribellione silenziosa.</p>
+            <p>Niente loghi appariscenti, solo qualità grezza e vestibilità senza compromessi. Indossalo come un'armatura. **Sii la NØRM.**</p>
+        </div>
+    </section>
+
+    <footer id="social">
+        <div class="footer-links">
+            <a href="privacy.html">PRIVACY POLICY</a>
+            <a href="shipping-returns.html">SPEDIZIONI & RESI</a>
+            <a href="terms.html">TERMINI & CONDIZIONI</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/norm.project?igsh=am4xew40egt0mxhr" target="_blank" aria-label="TikTok NØRM"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/norm.project?igsh=am4xew40egt0mxhr" target="_blank" aria-label="Instagram NØRM"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>IL TUO CARRELLO</h3>
+                <button id="close-cart-btn">&times;</button>
+            </div>
+            <div id="cart-items-container" class="cart-items">
+                <p class="empty-cart-message">Il carrello è vuoto.</p>
+            </div>
+            <div class="cart-summary">
+                <p>TOTALE: <span id="cart-total">€ 0.00</span></p>
+                <button id="checkout-btn" class="buy-btn" disabled>PROCEDI AL CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="cookie-banner" class="cookie-hidden">
+        <p>Utilizziamo cookie essenziali per il funzionamento del negozio. <a href="privacy.html">Scopri di più</a>.</p>
+        <button id="accept-cookies">ACCETTA</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

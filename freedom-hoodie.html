@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - OVERSIZED HOODIE</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <nav>
+            <a href="index.html#shop" class="nav-link">SHOP</a>
+            <a href="index.html#manifesto" class="nav-link">MANIFESTO</a>
+            <a href="shipping-returns.html" class="nav-link hidden-mobile">SPEDIZIONI</a>
+            <a href="#" class="nav-icon" id="open-cart-btn"><i class="fas fa-shopping-bag"></i> (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="product-detail-wrapper">
+        <div class="product-detail-image" id="product-main-image">
+            </div>
+        <div class="product-detail-info">
+            <h1>OVERSIZED HOODIE</h1>
+            <span class="price">€ 85.00</span>
+            
+            <p>La felpa che definisce l'oversize. Realizzata in pesante cotone 400gsm spazzolato all'interno. Vestibilità rilassata estrema e toppa logo NØRM ricamata. Il capo essenziale per la tua armatura NØRM.</p>
+            <div class="options-group">
+                <label>TAGLIA</label>
+                <button class="option-btn size-option">S</button>
+                <button class="option-btn size-option">M</button>
+                <button class="option-btn size-option">L</button>
+                <button class="option-btn size-option">XL</button>
+            </div>
+            
+            <div class="options-group">
+                <label>COLORE</label>
+                <button class="option-btn color-option" data-image-url="hoodie1.jpg">WASHED BLACK</button>
+                <button class="option-btn color-option" data-image-url="hoodie2.jpg">STONE GREY</button>
+                </div>
+            
+            <div class="options-group">
+                <label for="quantity-selector">QUANTITÀ</label>
+                <input type="number" id="quantity-selector" value="1" min="1" max="10" class="quantity-input">
+            </div>
+
+            <button id="add-to-cart-detail" class="buy-btn" data-id="oversized-hoodie" data-name="OVERSIZED HOODIE" data-price="85.00">
+                SELEZIONA TAGLIA E COLORE
+            </button>
+            <h2 class="animate-in">Specifiche</h2>
+            <ul>
+                <li>Vestibilità: Oversized / Drop Shoulder</li>
+                <li>Materiale: 100% Cotone Heavyweight (400 GSM)</li>
+                <li>Dettagli: Cappuccio a doppio strato, toppa logo ricamata.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="index.html#feedback">Feedback</a>
+            <a href="shipping-returns.html">Spedizioni & Resi</a>
+            <a href="terms.html">Termini & Condizioni</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.tiktok.com/@norm_official" target="_blank" aria-label="TikTok NØRM"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/@norm_official" target="_blank" aria-label="Instagram NØRM"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. All Rights Reserved.</p>
+    </footer>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h3>IL TUO CARRELLO</h3><button id="close-cart-btn">&times;</button></div>
+            <div id="cart-items-container" class="cart-items"></div>
+            <div class="cart-summary"><p>TOTALE: <span id="cart-total">€ 0.00</span></p><button id="checkout-btn" class="buy-btn" disabled>PROCEDI AL CHECKOUT</button></div>
+        </div>
+    </div>
+    <div id="cookie-banner" class="cookie-hidden">
+        <p>Utilizziamo cookie essenziali per il funzionamento del negozio. <a href="privacy.html">Scopri di più</a>.</p>
+        <button id="accept-cookies">ACCETTA</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

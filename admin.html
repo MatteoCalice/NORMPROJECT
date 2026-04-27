@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Pannello di Amministrazione</title>
+    <style>
+        /* Stili minimali per l'Admin, da personalizzare */
+        body { font-family: 'Arial', sans-serif; background-color: #f4f4f4; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1, h2 { border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-top: 30px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #000; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #555; }
+        .product-list { margin-top: 20px; }
+        .product-item { border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .product-item h4 { margin: 0; }
+        .variant-stock { margin-top: 10px; padding-left: 15px; }
+        .variant-stock div { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Pannello di Amministrazione NØRM</h1>
+
+    <button onclick="window.location.href='index.html'">Torna allo Shop</button>
+
+    <h2>Gestione Stock Varianti (Admin)</h2>
+    <p>Modifica lo stock e imposta a 0 per gli articoli esauriti. Clicca su "Salva Inventario" dopo le modifiche.</p>
+    
+    <div id="inventory-list" class="product-list">
+        </div>
+    
+    <button onclick="saveInventoryChanges()">Salva Inventario Aggiornato</button>
+    <p id="inventory-message" style="color: green; margin-top: 10px;"></p>
+
+    <hr>
+    
+    <h2>Aggiungi Nuovo Prodotto (Mock)</h2>
+    <form id="add-product-form">
+        <div class="form-group">
+            <label for="new-product-id">ID Prodotto (es. P004):</label>
+            <input type="text" id="new-product-id" required>
+        </div>
+        <div class="form-group">
+            <label for="new-product-name">Nome Prodotto:</label>
+            <input type="text" id="new-product-name" required>
+        </div>
+        <div class="form-group">
+            <label for="new-product-price">Prezzo:</label>
+            <input type="number" id="new-product-price" step="0.01" value="50.00" required>
+        </div>
+        <button type="submit">Aggiungi Prodotto</button>
+    </form>
+</div>
+
+<script>
+    // --- FUNZIONI DI BASE DELL'INVENTARIO (COPIA DA script.js) ---
+    let inventory = JSON.parse(localStorage.getItem('normInventory')) || {
+        "P001-M-Black": 5,
+        "P001-L-Black": 0, // Esempio di stock zero
+        "P002-default-default": 10
+    };
+    
+    // Funzioni per l'Inventario (MIMS)
+    const saveInventory = () => {
+        localStorage.setItem('normInventory', JSON.stringify(inventory));
+    };
+
+    // --- LOGICA ADMIN JS ---
+
+    const inventoryListContainer = document.getElementById('inventory-list');
+    const addProductForm = document.getElementById('add-product-form');
+    const inventoryMessage = document.getElementById('inventory-message');
+
+    /**
+     * Aggiorna e mostra la lista di tutte le varianti gestite nell'inventario.
+     */
+    const renderInventoryList = () => {
+        inventoryListContainer.innerHTML = '';
+        const variantKeys = Object.keys(inventory);
+
+        if (variantKeys.length === 0) {
+            inventoryListContainer.innerHTML = '<p>Nessuna variante in inventario.</p>';
+            return;
+        }
+
+        variantKeys.forEach(variantId => {
+            const stock = inventory[variantId];
+            const [productId, size, color] = variantId.split('-');
+            
+            const itemElement = document.createElement('div');
+            itemElement.classList.add('product-item');
+            itemElement.innerHTML = `
+                <div>
+                    <h4>ID: ${productId} (${size !== 'default' ? size : ''} ${color !== 'default' ? color : ''})</h4>
+                    <p>Stock attuale:</p>
+                </div>
+                <div>
+                    <input type="number" 
+                           data-variant-id="${variantId}" 
+                           value="${stock}" 
+                           min="0" 
+                           style="width: 80px; text-align: center;">
+                </div>
+            `;
+            inventoryListContainer.appendChild(itemElement);
+        });
+    };
+
+    /**
+     * Salva le modifiche allo stock fatte dall'Admin.
+     */
+    window.saveInventoryChanges = () => {
+        const inputElements = inventoryListContainer.querySelectorAll('input[type="number"]');
+        
+        inputElements.forEach(input => {
+            const variantId = input.getAttribute('data-variant-id');
+            // Assicura che il valore sia un intero e non sia negativo
+            const newStock = Math.max(0, parseInt(input.value, 10)); 
+            inventory[variantId] = newStock;
+        });
+
+        saveInventory();
+        renderInventoryList();
+        
+        inventoryMessage.textContent = 'Inventario aggiornato con successo!';
+        setTimeout(() => { inventoryMessage.textContent = ''; }, 3000);
+    };
+
+
+    // Gestione aggiunta nuovo prodotto (solo per popolare l'inventario mock)
+    if(addProductForm) {
+        addProductForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newId = document.getElementById('new-product-id').value;
+            const newName = document.getElementById('new-product-name').value;
+            const newPrice = document.getElementById('new-product-price').value;
+            
+            // Aggiunge una variante 'default' per il nuovo prodotto
+            const defaultVariantId = `${newId}-default-default`;
+            inventory[defaultVariantId] = 50; // Stock iniziale
+            
+            saveInventory();
+            renderInventoryList();
+            
+            alert(`Prodotto "${newName}" aggiunto con ID: ${newId}. Vai alla sezione Inventario per modificarne lo stock.`);
+            addProductForm.reset();
+        });
+    }
+
+    // Carica la lista dell'inventario all'avvio
+    renderInventoryList();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Privacy Policy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <nav>
+            <a href="index.html#shop" class="nav-link">SHOP</a>
+            <a href="index.html#manifesto" class="nav-link">MANIFESTO</a>
+            <a href="shipping-returns.html" class="nav-link hidden-mobile">SPEDIZIONI</a>
+            <a href="#" class="nav-icon" id="open-cart-btn"><i class="fas fa-shopping-bag"></i> (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <h1>PRIVACY POLICY</h1>
+        <p>Ultimo aggiornamento: 3 Novembre 2025</p>
+
+        <h2>1. CHI SIAMO</h2>
+        <p>NØRM (di seguito, "il Sito" o "noi") rispetta la tua privacy. Questa politica spiega come raccogliamo, usiamo e proteggiamo i tuoi dati personali.</p>
+
+        <h2>2. DATI CHE RACCOGLIAMO</h2>
+        <p>Raccogliamo dati quando effettui un acquisto o navighi sul Sito. Questi includono:</p>
+        <ul>
+            <li>**Dati di identificazione:** Nome, indirizzo e-mail, indirizzo di spedizione e di fatturazione.</li>
+            <li>**Dati di transazione:** Dettagli sui prodotti acquistati.</li>
+            <li>**Dati di navigazione:** Indirizzo IP, tipo di browser, tempo di permanenza sul sito (tramite cookie tecnici essenziali).</li>
+        </ul>
+        
+        <h2>3. USO DEI DATI</h2>
+        <p>I dati sono usati esclusivamente per:</p>
+        <ul>
+            <li>Elaborare e spedire i tuoi ordini.</li>
+            <li>Fornire assistenza clienti e supporto.</li>
+            <li>Migliorare l'esperienza di navigazione sul nostro Sito.</li>
+        </ul>
+        
+        <h2>4. COOKIE</h2>
+        <p>Utilizziamo solo **cookie tecnici essenziali** per il corretto funzionamento del carrello e la memorizzazione della tua accettazione dei cookie. Non utilizziamo cookie di profilazione o di tracciamento di terze parti.</p>
+        
+        <h2>5. CONTATTI</h2>
+        <p>Per qualsiasi domanda riguardante questa politica, puoi contattarci tramite i canali indicati nel footer.</p>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="index.html#feedback">Feedback</a>
+            <a href="shipping-returns.html">Spedizioni & Resi</a>
+            <a href="terms.html">Termini & Condizioni</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.tiktok.com/@norm_official" target="_blank" aria-label="TikTok NØRM"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/@norm_official" target="_blank" aria-label="Instagram NØRM"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. All Rights Reserved.</p>
+    </footer>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h3>IL TUO CARRELLO</h3><button id="close-cart-btn">&times;</button></div>
+            <div id="cart-items-container" class="cart-items"></div>
+            <div class="cart-summary"><p>TOTALE: <span id="cart-total">€ 0.00</span></p><button id="checkout-btn" class="buy-btn" disabled>PROCEDI AL CHECKOUT</button></div>
+        </div>
+    </div>
+    <div id="cookie-banner" class="cookie-hidden">
+        <p>Utilizziamo cookie essenziali per il funzionamento del negozio. <a href="privacy.html">Scopri di più</a>.</p>
+        <button id="accept-cookies">ACCETTA</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Checkout Spedizione</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="checkout-header">
+        <div class="logo">NØRM</div>
+        <div class="checkout-step">SPEDIZIONE > PAGAMENTO > CONFERMA</div>
+    </header>
+
+    <div class="checkout-wrapper">
+        <div class="checkout-main">
+            <h1>DETTAGLI DI SPEDIZIONE</h1>
+            
+            <form id="shipping-form">
+                <div class="checkout-section">
+                    <h2>Contatto</h2>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Indirizzo di Spedizione</h2>
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Indirizzo (Via, Numero Civico)</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+                    <div class="form-group-flex">
+                        <div class="form-group">
+                            <label for="city">Città</label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">CAP</label>
+                            <input type="text" id="zip" name="zip" required pattern="[0-9]{5}" title="Inserisci un CAP valido (5 cifre)">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" id="next-step-button" class="buy-btn final-btn">CONTINUA CON IL PAGAMENTO</button>
+                <a href="index.html" style="display: block; text-align: center; margin-top: 15px;">Torna allo shop</a>
+            </form>
+        </div>
+
+        <div class="checkout-sidebar">
+            <h2>RIEPILOGO ORDINE</h2>
+            <div id="summary-items">
+                </div>
+            <div class="checkout-summary-details">
+                <p>Subtotale: <span id="subtotal">€ 0.00</span></p>
+                <p>Spedizione: <span id="checkout-shipping">€ 0.00</span></p>
+            </div>
+            <div class="total">
+                <p>TOTALE</p>
+                <p><span id="total">€ 0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="checkout-footer">
+        <p class="copyright">&copy; 2025 NØRM. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

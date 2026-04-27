@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Ordine Confermo!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+    
+    <style>
+        .thank-you-wrapper { 
+            max-width: 800px; 
+            margin: 50px auto; 
+            padding: 30px; 
+            text-align: center; 
+            background-color: transparent; 
+            color: var(--main-text-color, #eee); 
+        }
+        .thank-you-wrapper h1 { 
+            /* Se vuoi mantenere l'accento rosso */
+            color: var(--error-color, #D60000); 
+            font-size: 2.5em; 
+            margin-bottom: 10px; 
+        }
+        .summary-details { 
+            text-align: left; 
+            margin: 20px auto; 
+            padding: 15px; 
+            border-top: 1px solid var(--border-color, #555);
+            border-bottom: 1px solid var(--border-color, #555);
+            max-width: 500px; 
+        }
+        .summary-details p { 
+            display: flex; 
+            justify-content: space-between; 
+            margin: 8px 0; 
+        }
+        .discount-promo { 
+            margin-top: 30px; 
+            padding: 25px; 
+            background-color: var(--dark-accent-bg, #222); 
+            border: 2px solid var(--error-color, #D60000); 
+            border-radius: 5px; 
+        }
+        .discount-promo strong { 
+            font-size: 1.8em; 
+            font-family: 'Oswald', sans-serif;
+            color: var(--error-color, #D60000); 
+            padding: 5px 15px; 
+            background-color: var(--main-bg-color, #333); 
+            border-radius: 4px; 
+            display: inline-block; 
+            margin-top: 10px; 
+            letter-spacing: 2px;
+            cursor: pointer; 
+            transition: opacity 0.2s;
+        }
+        .discount-promo strong:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <header class="checkout-header">
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <div class="checkout-step">1. Spedizione > 2. Pagamento > **3. Ordine Confermo!**</div>
+    </header>
+
+    <div class="checkout-wrapper">
+        <main class="thank-you-container">
+            <div class="thank-you-wrapper">
+                <h1>Ordine Confermo! 🎉</h1>
+                <p>Grazie per il tuo acquisto, l'ordine **<span id="order-id">in fase di generazione...</span>** è in fase di preparazione.</p>
+                <p>Riceverai una mail con tutti i dettagli a breve.</p>
+
+                <h2>Riepilogo Acquisto</h2>
+                
+                <div class="summary-details">
+                    <div id="summary-items-list">
+                        <p>Caricamento prodotti...</p>
+                    </div>
+                    <hr>
+                    <p>Subtotale: <span id="summary-subtotal">€ 0.00</span></p>
+                    <p>Sconto Utilizzato: <span id="summary-discount">€ 0.00</span></p>
+                    <p>Spedizione: <span id="summary-shipping">€ 0.00</span></p> <p style="font-weight: 700;">Totale Pagato: <span id="summary-total">€ 0.00</span></p>
+                </div>
+
+                <div class="discount-promo">
+                    <h3>🎁 Il Tuo Sconto Fedeltà 🎁</h3>
+                    <p>Per ringraziarti, ecco il tuo **codice sconto del 10%** per il prossimo acquisto:</p>
+                    <strong id="future-discount-code" onclick="copyCode()">BENTORNATO10</strong>
+                    <p style="margin-top: 10px; font-size: 0.9em;">**Tocca per copiare.** Valido una sola volta sul totale del carrello.</p>
+                </div>
+                
+                <p style="margin-top: 30px;"><a href="index.html" class="buy-btn">Torna alla Home</a></p>
+
+                <div style="margin-top: 40px; border-top: 1px solid #555; padding-top: 20px;">
+                    <h4>Dati di Spedizione:</h4>
+                    <div id="shipping-details-display" style="font-size: 0.9em;"></div>
+                </div>
+            </div>
+        </main>
+        <aside class="checkout-sidebar" style="display: none;"></aside>
+    </div>
+
+    <footer class="checkout-footer">
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="shipping-returns.html">Spedizioni & Resi</a>
+            <a href="terms.html">Termini & Condizioni</a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. Checkout Sicuro.</p>
+    </footer>
+
+    <script>
+        /**
+         * Funzione per copiare il codice sconto negli appunti (silenziosa)
+         */
+        function copyCode() {
+            const codeElement = document.getElementById('future-discount-code');
+            const code = codeElement.textContent;
+
+            navigator.clipboard.writeText(code)
+            .then(() => {
+                codeElement.style.opacity = 0.5;
+                setTimeout(() => { codeElement.style.opacity = 1; }, 500);
+            })
+            .catch(err => {
+                console.error('Fallimento nella copia del testo: ', err);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // CERCA LA CHIAVE CORRETTA: normLastOrder
+            const datiOrdineJSON = localStorage.getItem('normLastOrder');
+            
+            if (!datiOrdineJSON) {
+                // Gestione Errore/Non Trovato
+                document.getElementById('order-id').textContent = 'N/D';
+                document.querySelector('.thank-you-wrapper h1').textContent = 'Errore: Dati Ordine Non Trovati.';
+                document.querySelector('.thank-you-wrapper p').textContent = 'Torna alla Home per iniziare un nuovo acquisto.';
+                return;
+            }
+
+            const datiOrdine = JSON.parse(datiOrdineJSON);
+            
+            // Estrazione delle strutture salvate: items, totals, shipping
+            const items = datiOrdine.items;
+            const totals = datiOrdine.totals;
+            const shipping = datiOrdine.shipping;
+
+            // 1. Popola l'intestazione e i totali
+            const orderId = 'N' + new Date().getTime().toString().slice(-6);
+            document.getElementById('order-id').textContent = orderId; 
+            
+            document.getElementById('summary-subtotal').textContent = `€ ${totals.subtotal.toFixed(2)}`;
+            document.getElementById('summary-discount').textContent = `€ 0.00`; 
+            
+            // Popola il costo di spedizione
+            const shippingCostDisplay = totals.shippingCost === 0.00 ? 'GRATIS' : `€ ${totals.shippingCost.toFixed(2)}`;
+            document.getElementById('summary-shipping').textContent = shippingCostDisplay;
+            
+            document.getElementById('summary-total').textContent = `€ ${totals.total.toFixed(2)}`;
+            
+            // 2. Popola la lista dei prodotti
+            const summaryList = document.getElementById('summary-items-list');
+            summaryList.innerHTML = '';
+            
+            items.forEach(item => {
+                const itemTotal = (item.price * item.quantity).toFixed(2);
+                const sizeInfo = item.size ? ` / ${item.size}` : '';
+                const colorInfo = item.color ? ` / ${item.color}` : '';
+                
+                summaryList.innerHTML += `<p>${item.name}${sizeInfo}${colorInfo} (x${item.quantity}): <span>€ ${itemTotal}</span></p>`;
+            });
+
+            // 3. Popola Dati Spedizione (Aggiunto)
+            const shippingDetailsDisplay = document.getElementById('shipping-details-display');
+            if(shippingDetailsDisplay && shipping) {
+                shippingDetailsDisplay.innerHTML = `
+                    <p><strong>Nome:</strong> ${shipping.name}</p>
+                    <p><strong>Email:</strong> ${shipping.email}</p>
+                    <p><strong>Indirizzo:</strong> ${shipping.address}, ${shipping.zip} ${shipping.city}</p>
+                `;
+            }
+
+            // 4. Pulisci il dato salvato. Se l'utente ricarica la pagina, vedrà ancora i dati,
+            // ma se torna in seguito, vedrà il messaggio di errore/non trovato.
+            // localStorage.removeItem('normLastOrder'); 
+        });
+    </script>
+</body>
+</html>

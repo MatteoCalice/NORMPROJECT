@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NØRM - Termini & Condizioni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <header>
+        <div class="logo"><a href="index.html">NØRM</a></div>
+        <nav>
+            <a href="index.html#shop" class="nav-link">SHOP</a>
+            <a href="index.html#manifesto" class="nav-link">MANIFESTO</a>
+            <a href="shipping-returns.html" class="nav-link hidden-mobile">SPEDIZIONI</a>
+            <a href="#" class="nav-icon" id="open-cart-btn"><i class="fas fa-shopping-bag"></i> (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <h1>TERMINI & CONDIZIONI</h1>
+        <p>Data di validità: 3 Novembre 2025</p>
+
+        <h2>1. ACCETTAZIONE DEI TERMINI</h2>
+        <p>L'accesso e l'uso di questo sito web e dei prodotti e servizi disponibili sono soggetti ai seguenti termini, condizioni e avvisi. Utilizzando i Servizi, accetti tutti i Termini di Servizio, come di volta in volta aggiornati da noi.</p>
+
+        <h2>2. PROPRIETÀ INTELLETTUALE</h2>
+        <p>Tutti i contenuti (immagini, design, testo, codice) presenti sul Sito sono di proprietà di NØRM. Non è consentito pubblicare, manipolare, distribuire o riprodurre, in qualsiasi formato, i contenuti o copie dei contenuti che ti vengono forniti o che appaiono su questo Sito.</p>
+
+        <h2>3. ORDINI E PREZZI</h2>
+        <p>Tutti gli ordini sono soggetti a disponibilità e alla conferma del prezzo dell'ordine. I prezzi visualizzati sul Sito sono in Euro (€) e includono l'IVA applicabile, salvo diversa indicazione.</p>
+        
+        <h2>4. LIMITAZIONE DI RESPONSABILITÀ</h2>
+        <p>NØRM non si assume alcuna responsabilità per danni derivanti dall'uso o dall'impossibilità di utilizzare i prodotti acquistati.</p>
+        
+        <h2>5. LEGGE APPLICABILE</h2>
+        <p>I presenti termini sono disciplinati e interpretati in conformità con le leggi italiane. Per qualsiasi controversia, sarà competente il foro di competenza del venditore.</p>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="index.html#feedback">Feedback</a>
+            <a href="shipping-returns.html">Spedizioni & Resi</a>
+            <a href="terms.html">Termini & Condizioni</a>
+        </div>
+        <div class="social-icons">
+            <a href="https://www.tiktok.com/@norm_official" target="_blank" aria-label="TikTok NØRM"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/@norm_official" target="_blank" aria-label="Instagram NØRM"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="copyright">&copy; 2025 NØRM. All Rights Reserved.</p>
+    </footer>
+
+    <div id="cart-overlay" class="overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header"><h3>IL TUO CARRELLO</h3><button id="close-cart-btn">&times;</button></div>
+            <div id="cart-items-container" class="cart-items"></div>
+            <div class="cart-summary"><p>TOTALE: <span id="cart-total">€ 0.00</span></p><button id="checkout-btn" class="buy-btn" disabled>PROCEDI AL CHECKOUT</button></div>
+        </div>
+    </div>
+    <div id="cookie-banner" class="cookie-hidden">
+        <p>Utilizziamo cookie essenziali per il funzionamento del negozio. <a href="privacy.html">Scopri di più</a>.</p>
+        <button id="accept-cookies">ACCETTA</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
